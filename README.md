@@ -6,7 +6,7 @@
 
 - Color tasks with your own rules for title, tag, project, priority, due date or deadline.
 - If several rules match, the highest one in the list wins.
-- Or set a color by hand: right-click a task and choose **More > Task color…**
+- Or set a color by hand: right-click a task and click a color.
 
 <img src="docs/images/task-colors.gif" alt="Adding a project rule and a title rule, moving the title rule to the top, then setting one color in the right-click menu" width="70%">
 
@@ -21,7 +21,7 @@
 
 - Click the plugin's gear icon and add your rules.
 - New tasks are colored automatically. For tasks you already have, click **Apply color rules to existing tasks**.
-- Turn on **Show colors in the task menu** to pick a color with one click in the right-click menu.
+- Turn on **Show colors in the task menu** to add the colors to the right-click menu.
 - Turn on **Show in sidebar** to open your rules from the sidebar.
 
 ## Install instructions
