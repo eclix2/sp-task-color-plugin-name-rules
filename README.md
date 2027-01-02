@@ -8,7 +8,7 @@
 - If several rules match, the highest one in the list wins.
 - Or set a color by hand: right-click a task and choose **More > Task color…**
 
-<img src="docs/images/task-colors.gif" alt="Adding three color rules, applying them to existing tasks, then setting one color by hand" width="70%">
+<img src="docs/images/task-colors.gif" alt="Adding a project rule and a title rule, moving the title rule to the top, then setting one color in the right-click menu" width="70%">
 
 ## On this page
 
