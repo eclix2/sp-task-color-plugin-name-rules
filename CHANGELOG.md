@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.0
+
+- New switch **Show colors in the task menu**: sets a color with one click from the right-click menu.
+
 ## 0.10.1
 
 - The brown swatch is now black. Tasks and rules that already use brown keep it.

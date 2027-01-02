@@ -1,6 +1,7 @@
 import { PALETTE, colorCss } from './colors.js';
 import { createController } from './controller.js';
 import { registerColorMenu } from './menu.js';
+import { createMenuSwatches } from './menu-swatches.js';
 import english from '../i18n/en.json';
 import { createAutomation } from './automation.js';
 import { registerSettings } from './settings-dialog.js';
@@ -62,9 +63,10 @@ const addSidebarLink = () => {
     onClick: () => globalThis[lifecycleKey]?.openSettings(),
   });
 };
-const view = createView(facade, automation.loadRules, (colors, look, sidebar) => {
+const view = createView(facade, automation.loadRules, (colors, look, { sidebar, menu: inMenu }) => {
   if (!alive) return;
   if (sidebar) addSidebarLink();
+  menuSwatches.show(inMenu);
   const css = colorCss(colors, CSS.escape, look);
   if (style.textContent !== css) style.textContent = css;
 });
@@ -112,6 +114,7 @@ const cleanup = () => {
   controller.stop();
   automation.stop();
   view.stop();
+  menuSwatches.stop();
   clearTimeout(automationTimer);
   clearTimeout(viewTimer);
   clearTimeout(paintTimer);
@@ -133,6 +136,15 @@ const menu = registerColorMenu(
   document,
   () => alive,
 );
+const menuSwatches = createMenuSwatches({
+  doc: document,
+  t: translate,
+  getColor: view.get,
+  getTasks: () => api.getTasks(),
+  getSelectedTask: () => api.getSelectedTask(),
+  pick: menu.apply,
+  pickCustom: menu.open,
+});
 // The host updates its translator before delivering this hook. Registering the
 // same IDs replaces their labels; it does not duplicate actions or lose state.
 api.registerHook(api.Hooks.LANGUAGE_CHANGE, () => menu.refresh());

@@ -73,5 +73,6 @@
   "strength": "Color opacity",
   "saturation": "Color saturation",
   "sidebarSwitch": "Show in sidebar (restart to remove)",
+  "menuSwitch": "Show colors in the task menu",
   "sidebarLink": "Task color rules"
 }

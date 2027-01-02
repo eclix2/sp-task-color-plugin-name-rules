@@ -94,7 +94,7 @@ export function shownColors({ tasks, colors, hand, rules, inherit, day }) {
 
 /** Keeps the shown colors up to date and hands them to `paint`. */
 export function createView(api, loadRules, paint) {
-  let state = { tasks: [], colors: new Map(), hand: new Set(), rules: [], inherit: false, look: undefined, sidebar: false, day: undefined };
+  let state = { tasks: [], colors: new Map(), hand: new Set(), rules: [], inherit: false, look: undefined, sidebar: false, menu: false, day: undefined };
   let shown = new Map();
   let latest = 0;
   let ready = false;
@@ -102,7 +102,7 @@ export function createView(api, loadRules, paint) {
     // Without the saved colors, a hand-set color could briefly show as overdue.
     if (!ready) return;
     shown = shownColors(state);
-    paint(shown, state.look, state.sidebar);
+    paint(shown, state.look, state);
   };
   return {
     get: (id) => shown.get(id),
@@ -115,11 +115,11 @@ export function createView(api, loadRules, paint) {
     },
     async refresh() {
       const turn = ++latest;
-      const [tasks, { rules, inherit, look, sidebar }] = await Promise.all([api.getTasks(), loadRules()]);
+      const [tasks, { rules, inherit, look, sidebar, menu }] = await Promise.all([api.getTasks(), loadRules()]);
       const needsWeek = rules.some((rule) => isDateRule(rule) && rule.value.endsWith('Week'));
       const day = await readDay(api, { needsWeek });
       if (turn !== latest) return;
-      state = { ...state, tasks, rules, inherit, look, sidebar, day };
+      state = { ...state, tasks, rules, inherit, look, sidebar, menu, day };
       draw();
     },
     stop() { latest = -1; },

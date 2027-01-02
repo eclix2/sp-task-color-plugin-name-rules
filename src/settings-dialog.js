@@ -44,7 +44,7 @@ export function registerSettings(api, automation, doc, isAlive, onSaved = () => 
     return () => Object.fromEntries(sliders.map(([name, slider]) => [name, Number(slider.value)]));
   }
   /** Shows the settings once. Returns the chosen next step, or unsaved rules after a failed save. */
-  async function showSettings({ rules, inherit, look, sidebar }) {
+  async function showSettings({ rules, inherit, look, sidebar, menu }) {
     const [tags, projects] = await Promise.all([api.getAllTags(), api.getAllProjects()]);
     if (!isAlive()) return {};
     const uid = `task-colors-${crypto.randomUUID()}`;
@@ -73,7 +73,7 @@ export function registerSettings(api, automation, doc, isAlive, onSaved = () => 
       // Without a rendered list there is nothing to save; never erase the rules.
       const edited = readRules?.();
       const checked = (name) => doc.getElementById(`${uid}-${name}`)?.checked === true;
-      const options = edited && { inherit: checked('inherit'), sidebar: checked('sidebar'), look: readLook() };
+      const options = edited && { inherit: checked('inherit'), sidebar: checked('sidebar'), menu: checked('menu'), look: readLook() };
       try {
         if (!edited) throw new Error('NOT_READY');
         await automation.saveRules(edited, options);
@@ -87,7 +87,7 @@ export function registerSettings(api, automation, doc, isAlive, onSaved = () => 
     };
     const dialog = api.openDialog({
       title: api.translate('settingsTitle'),
-      htmlContent: `<p>${t('rulesExplanation')}</p><p><strong>${t('rulesOrderTitle')}</strong> ${t('rulesOrder')}</p><p><strong>${t('rulesCase')}</strong></p><div id="${uid}"></div><p><label><input id="${uid}-inherit" type="checkbox" ${inherit ? 'checked' : ''}> ${t('inheritColor')}</label></p><div id="${uid}-look"></div><p><label><input id="${uid}-sidebar" type="checkbox" ${sidebar ? 'checked' : ''}> ${t('sidebarSwitch')}</label></p>`,
+      htmlContent: `<p>${t('rulesExplanation')}</p><p><strong>${t('rulesOrderTitle')}</strong> ${t('rulesOrder')}</p><p><strong>${t('rulesCase')}</strong></p><div id="${uid}"></div><p><label><input id="${uid}-inherit" type="checkbox" ${inherit ? 'checked' : ''}> ${t('inheritColor')}</label></p><div id="${uid}-look"></div><p><label><input id="${uid}-sidebar" type="checkbox" ${sidebar ? 'checked' : ''}> ${t('sidebarSwitch')}</label></p><p><label><input id="${uid}-menu" type="checkbox" ${menu ? 'checked' : ''}> ${t('menuSwitch')}</label></p>`,
       buttons: [
         { label: api.translate('cancel') },
         { label: api.translate('bulkUndo'), onClick: save('undo') },

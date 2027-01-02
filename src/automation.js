@@ -32,7 +32,7 @@ export function createAutomation(api, controller) {
     // Deleting every rule still saves an empty list. Without a readable list the
     // rules may only be unavailable, so their colors must not be cleared.
     const missing = !Array.isArray(value.rules);
-    return { since: Number(value.since) || 0, rules, missing, inherit: value.inherit === true, look: cleanLook(value), sidebar: value.sidebar === true };
+    return { since: Number(value.since) || 0, rules, missing, inherit: value.inherit === true, look: cleanLook(value), sidebar: value.sidebar === true, menu: value.menu === true };
   };
   // `sig` is the task state the color was decided for, so a later change is
   // noticed even after a restart.
@@ -169,12 +169,12 @@ export function createAutomation(api, controller) {
     loadRules,
     /** `all` also rechecks tasks that did not change; needed after a sync. */
     refresh: (all = true) => { recheckAll ||= all; return serial(reconcile); },
-    saveRules: (rules, { inherit = false, look, sidebar = false } = {}) => serial(async () => {
+    saveRules: (rules, { inherit = false, look, sidebar = false, menu = false } = {}) => serial(async () => {
       // Establish the old-task baseline before the new rules apply.
       await reconcile();
       // Existing tasks are colored only by the separate bulk action, so
       // "new" means created after the rules were last saved.
-      await api.persistDataSynced(JSON.stringify({ v: 2, since: Date.now(), rules: cleanRules(rules), inherit, sidebar, ...cleanLook(look) }), RULES);
+      await api.persistDataSynced(JSON.stringify({ v: 2, since: Date.now(), rules: cleanRules(rules), inherit, sidebar, menu, ...cleanLook(look) }), RULES);
       await reconcile();
     }),
     manual: (id, color) => serial(async () => {

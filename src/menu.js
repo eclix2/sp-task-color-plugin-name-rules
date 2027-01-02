@@ -11,6 +11,15 @@ export function registerColorMenu(api, controller, doc, isAlive) {
       if (isAlive()) api.showSnack({ msg: api.translate('error'), type: 'ERROR' });
     }
   };
+  async function open(taskId) {
+    if (!isAlive() || dialogOpen) return;
+    dialogOpen = true;
+    try {
+      await showColorDialog(api, controller.getColor(taskId), (color) => apply(taskId, color), doc);
+    } finally {
+      dialogOpen = false;
+    }
+  }
   // One entry only: the app can show text in this menu but not colors, and a
   // separate line for each color makes the menu long.
   function refresh() {
@@ -20,17 +29,9 @@ export function registerColorMenu(api, controller, doc, isAlive) {
       label: api.translate('colorMenu'),
       icon: 'palette',
       showFor: ['TASK', 'SUBTASK'],
-      onClick: async ({ taskId }) => {
-        if (!isAlive() || dialogOpen) return;
-        dialogOpen = true;
-        try {
-          await showColorDialog(api, controller.getColor(taskId), (color) => apply(taskId, color), doc);
-        } finally {
-          dialogOpen = false;
-        }
-      },
+      onClick: ({ taskId }) => open(taskId),
     });
   }
   refresh();
-  return { refresh };
+  return { refresh, apply, open };
 }

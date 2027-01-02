@@ -2,7 +2,7 @@
   "id": "rule-based-task-colors",
   "name": "Rule-Based Task Colors",
   "manifestVersion": 1,
-  "version": "0.10.1",
+  "version": "0.11.0",
   "minSupVersion": "19.3.1",
   "description": "Color tasks by hand, or automatically with rules for title, tag, project, priority, due date or deadline.",
   "iFrame": false,
@@ -19,6 +19,7 @@
   ],
   "permissions": [
     "getTasks",
+    "getSelectedTask",
     "getAllTags",
     "getAllProjects",
     "openDialog",

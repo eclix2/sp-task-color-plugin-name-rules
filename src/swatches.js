@@ -1,6 +1,7 @@
 import { PALETTE } from './colors.js';
 
-const nameOf = (color, t) => t(PALETTE.find(([, hex]) => hex === color)?.[0] || 'otherColor');
+/** The swatch's name for the user; a null color means "no color". */
+export const swatchName = (color, t) => t(color ? PALETTE.find(([, hex]) => hex === color)?.[0] || 'otherColor' : 'noColor');
 
 /** Paints a button as a color swatch; a null color means "no color". */
 export function paintSwatch(button, color, selected) {
@@ -21,7 +22,7 @@ export function swatchRow(doc, { current, allowNone = false, t, onPick }) {
   for (const color of colors) {
     const button = doc.createElement('button');
     button.type = 'button';
-    button.title = color ? nameOf(color, t) : t('noColor');
+    button.title = swatchName(color, t);
     button.setAttribute('aria-label', button.title);
     button.setAttribute('aria-pressed', String(color === current));
     paintSwatch(button, color, color === current);
